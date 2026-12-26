@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club del Basurero</title>
+<meta name="description" content="Un mapache, una tlacuache y un robot tarro en una casa hecha de chatarra. Conoce nuestro proyecto de streaming.">
+<meta property="og:title" content="Club del Basurero">
+<meta property="og:description" content="Un mapache, una tlacuache y un robot tarro en una casa hecha de chatarra.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://capiboro.github.io/club-del-basurero/">
+<meta property="og:image" content="https://capiboro.github.io/club-del-basurero/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;800&display=swap">
+<style>
+:root{color-scheme:dark;--noche:#1c1036;--crema:#ffe9c7;--rojo:#d92b3a;--tele:#04211b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noche);color:var(--crema);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+section,footer{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+section>*,footer>*{max-width:1200px;margin-inline:auto}
+h2{font:400 clamp(34px,5vw,52px)/1.05 "Lilita One",Impact,sans-serif;margin-block:0 .5em;text-wrap:balance}
+h3{font:400 25px/1.1 "Lilita One",Impact,sans-serif;margin:0 0 4px}
+p{margin-block:0;max-width:62ch}
+header{background:linear-gradient(#2a1a78,#5b2a9a);text-align:center;position:relative}
+header .logo{width:min(560px,84vw);margin:0 auto;padding-top:28px;position:relative;z-index:1}
+header p{margin:10px auto 20px;padding-inline:16px;font-size:20px;font-weight:800}
+header video{width:100%;aspect-ratio:16/9;max-height:88vh;object-fit:cover}
+.boton{display:inline-flex;align-items:center;min-height:48px;padding:8px 24px;border-radius:10px;background:var(--rojo);color:#fff;font:400 21px "Lilita One",Impact,sans-serif;text-decoration:none;box-shadow:0 5px 0 #7d1020}
+.boton:hover{background:#ea3e4d}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.gente{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;text-align:center}
+.gente img{height:clamp(300px,38vw,480px);width:100%;object-fit:contain;object-position:bottom;margin-bottom:16px}
+.gente .robot{padding-top:22%}
+.gente p{margin-inline:auto;max-width:32ch}
+.madera{background:#4a1622}
+.escenas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}
+figure{margin:0}
+figcaption{padding-top:10px}
+.escenas button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px;overflow:hidden}
+.escenas img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.tele{background:var(--tele)}
+.vivo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:center}
+.pantalla{position:relative;max-width:520px;margin-inline:auto}
+.pantalla div{position:absolute;inset:11% 9% 12% 15%;font:800 clamp(14px,1.75vw,20px)/1.55 Consolas,monospace;color:#d6ffe9;text-align:left}
+.pantalla div span{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pantalla div img{width:1.6em}
+.pantalla b{color:#ffd23f}
+ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+li b{font-weight:800;color:#ffd23f}
+.emotes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:14px;margin-top:44px}
+.juego{background:#5a1f86}
+.juego .titulo{width:min(420px,80vw);margin-bottom:18px}
+.capturas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-block:28px 0}
+.capturas img{image-rendering:pixelated;border-radius:6px;width:100%}
+.caja{border-radius:8px;width:100%}
+.cosas{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:22px;align-items:end;text-align:center;font-weight:800}
+.cosas img{height:110px;width:100%;object-fit:contain;margin-bottom:8px}
+.skins{width:100%;border-radius:8px;margin-top:20px}
+.aparte{margin-top:64px}
+footer{background:#100822;text-align:center}
+footer p{margin-inline:auto}
+footer .logo{width:220px;margin-bottom:16px}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:#0a0416e6}
+dialog img{max-width:96vw;max-height:88vh;border-radius:8px}
+dialog button{position:absolute;top:8px;right:8px;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--rojo);color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}
+@media(max-width:760px){
+.vivo,.escenas{grid-template-columns:minmax(0,1fr)}
+.gente{grid-template-columns:minmax(0,1fr);gap:44px}
+.gente img{height:380px}.gente .robot{padding-top:0;height:280px}
+.emotes{grid-template-columns:repeat(6,minmax(0,1fr))}
+.capturas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cosas{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pantalla div{font-size:clamp(13px,4vw,19px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1 style="margin:0"><img class="logo" src="img/logo.webp" alt="Club del Basurero" width="1000" height="543"></h1>
+<p>Un canal de streaming dentro de una casa hecha de chatarra.</p>
+<video src="entrada.mp4" poster="img/inicio.webp" width="1280" height="720" autoplay muted loop playsinline aria-label="La cámara entra por la ventana de la casa del Club y llega a la sala, donde conversan los personajes"></video>
+</header>
+<main>
+<section>
+<h2>Quiénes viven aquí</h2>
+<div class="gente">
+<div><img src="img/karyu.webp" alt="Karyu, tlacuache de pelo castaño con puntas rojas, lentes y polera negra"><h3>Karyu</h3><p>La tlacuache. Juega, conversa, grita y, si hace falta, se hace la muerta.</p></div>
+<div><img src="img/boro.webp" alt="Boro, mapache de lentes con polera morada sin mangas"><h3>Boro</h3><p>El mapache. Arma las máquinas del Club y siempre anda con su café.</p></div>
+<div><img class="robot" src="img/tarrito.webp" alt="Tarrito, robot con cuerpo de tarro de basura rojo y tapa violeta"><h3>Tarrito</h3><p>El robot. Nadie sabe qué hay dentro: solo se ven dos ojos en la oscuridad.</p></div>
+</div>
+</section>
+<section class="madera">
+<h2>Las ocho escenas</h2>
+<div class="escenas" id="escenas"></div>
+</section>
+<section class="tele">
+<div class="vivo">
+<div>
+<h2>Lo que pasa en vivo</h2>
+<ul>
+<li><b>Avatares que hablan.</b> Mueven la boca con nuestra voz y cambian de expresión.</li>
+<li><b>Chat y avisos en pantallas de chatarra.</b> Con marcas propias para cada quien.</li>
+<li><b>Ocho efectos.</b> Aplausos, grillos, temblor, confeti, lluvia de basura y hasta una cucaracha que cruza.</li>
+<li><b>Botonera propia.</b> Todo se maneja desde el celular.</li>
+</ul>
+</div>
+<div class="pantalla"><img src="img/chat.webp" alt="" width="900" height="642"><div>
+<span><img src="img/m_boro.webp" alt=""><b>Boro:</b> ¡Buenas!</span>
+<span><img src="img/m_karyu.webp" alt=""><b>Karyu:</b> llegué <img src="img/e_tlacuRisa.webp" alt="risa"></span>
+<span><img src="img/m_mod.webp" alt=""><b>Mod:</b> sin spam porfa</span>
+<span><img src="img/m_socio.webp" alt=""><b>Socio:</b> ese robot <img src="img/e_roboHola.webp" alt="hola"></span>
+</div></div>
+</div>
+<div class="emotes" id="emotes" role="img" aria-label="Los 18 emotes del Club: mapache, tlacuache y Tarrito"></div>
+</section>
+<section class="juego">
+<div class="vivo">
+<div>
+<h2 style="margin:0"><img class="titulo" src="img/titulo.webp" alt="Tarrito: Ruta del Reciclaje"></h2>
+<p style="margin-bottom:24px">Nuestro propio videojuego. Junta basura, esquiva quiltros, gatos y palomas, y llega al punto de reciclaje. Es gratis y funciona en el celular.</p>
+<a class="boton" href="https://capiboro.github.io/tarrito/">Jugar Tarrito</a>
+</div>
+<img class="caja" src="img/caja.webp" alt="Caja y cartucho de Tarrito" loading="lazy">
+</div>
+<div class="capturas">
+<img src="img/j_dia.webp" alt="Nivel de día" loading="lazy"><img src="img/j_tarde.webp" alt="Nivel de tarde" loading="lazy"><img src="img/j_noche.webp" alt="Nivel de noche" loading="lazy"><img src="img/j_meta.webp" alt="Punto de reciclaje" loading="lazy">
+</div>
+</section>
+<section>
+<h2>Cosas del Club</h2>
+<div class="cosas" id="cosas"></div>
+<h2 class="aparte">También en Minecraft</h2>
+<img class="skins" src="img/skins.webp" alt="Skins de Minecraft de Boro y Karyu vistas por todos lados" loading="lazy">
+</section>
+</main>
+<footer>
+<img class="logo" src="img/logo.webp" alt="">
+<p>Un proyecto de Boro y Karyu, en preparación. Hecho con OBS, RahiTuber, dibujos generados con ChatGPT y código escrito con Claude.</p>
+</footer>
+<dialog id="grande"><img alt=""><button type="button">Cerrar</button></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('escenas').innerHTML=[
+['inicio','Inicio','El Club al atardecer, con cuenta regresiva.'],
+['conv','Conversación','El mesón, el té, las papitas y el copuchenteo.'],
+['proy','Proyección','Baja el telón para ver videos juntos.'],
+['gaming','Gaming','El juego al centro y nosotros en los neumáticos.'],
+['luces','Luces apagadas','La sala de noche, con la tele y la lámpara de lava.'],
+['cocina','Ya volvemos','La tetera hierve mientras hacemos una pausa.'],
+['taller','Problemas técnicos','El taller, con una máquina que nadie ha explicado.'],
+['fin','Fin','Se cierra la cortina y la cámara sube a las estrellas.']
+].map(([f,t,d])=>`<figure><button type="button" aria-label="Ampliar ${t}"><img src="img/${f}.webp" alt="Escena ${t}" width="1600" height="900" loading="lazy"></button><figcaption><h3>${t}</h3>${d}</figcaption></figure>`).join('');
+$('emotes').innerHTML='mapaRisa mapaSorpresa mapaEnojo mapaPensando mapaGrito tlacuRisa tlacuSorpresa tlacuEnojo tlacuPensando tlacuMuerta roboRisa roboSorpresa roboEnojo roboPensando roboMuerto roboHola roboEspia roboCerrado'.split(' ').map(e=>`<img src="img/e_${e}.webp" alt="" loading="lazy">`).join('');
+$('cosas').innerHTML=[['raton','Ratoncito'],['cucaracha','Cucaracha'],['te','Té'],['cafe','Café'],['papitas','Papitas'],['control','Control remoto'],['notas','Planes']].map(([f,t])=>`<div><img src="img/${f}.webp" alt="" loading="lazy">${t}</div>`).join('');
+const d=$('grande');
+$('escenas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.firstChild;d.firstChild.src=i.src;d.firstChild.alt=i.alt;d.showModal()};
+d.onclick=()=>d.close();
+const v=document.querySelector('video');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause();v.controls=true}
+}
+</script>
+</body>
+</html>
