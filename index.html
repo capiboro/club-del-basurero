@@ -57,6 +57,11 @@ li b{font-weight:800;color:#ffd23f}
 .juego .titulo{width:min(420px,80vw);margin-bottom:18px}
 .capturas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-block:28px 0}
 .capturas img{image-rendering:pixelated;border-radius:6px;width:100%}
+.banda{background:#3c0e22}
+.banda video{width:100%;aspect-ratio:16/9;border-radius:8px;background:#000;margin-top:24px}
+.villanos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;text-align:center}
+.villanos img{height:205px;width:100%;object-fit:contain;object-position:bottom;image-rendering:pixelated;margin-bottom:14px}
+.villanos p{margin-inline:auto}
 .caja{border-radius:8px;width:100%}
 .cosas{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:22px;align-items:end;text-align:center;font-weight:800}
 .cosas img{height:110px;width:100%;object-fit:contain;margin-bottom:8px}
@@ -74,7 +79,8 @@ dialog button{position:absolute;top:8px;right:8px;min-height:44px;padding:0 16px
 .gente{grid-template-columns:minmax(0,1fr);gap:44px}
 .gente img{height:380px}.gente .robot{padding-top:0;height:280px}
 .emotes{grid-template-columns:repeat(6,minmax(0,1fr))}
-.capturas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.capturas,.villanos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.villanos img{height:160px}
 .cosas{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pantalla div{font-size:clamp(13px,4vw,19px)}
 }
@@ -124,13 +130,24 @@ dialog button{position:absolute;top:8px;right:8px;min-height:44px;padding:0 16px
 <div class="vivo">
 <div>
 <h2 style="margin:0"><img class="titulo" src="img/titulo.webp" alt="Tarrito: Ruta del Reciclaje"></h2>
-<p style="margin-bottom:24px">Nuestro propio videojuego. Junta basura, esquiva quiltros, gatos y palomas, y llega al punto de reciclaje. Es gratis y funciona en el celular.</p>
+<p style="margin-bottom:24px">Nuestro propio videojuego. Junta basura, esquiva quiltros, gatos y palomas, y enfrenta al villano que te espera al final de cada nivel. También hay un modo sin fin, para ver qué tan lejos llegas. Es gratis y funciona en el celular.</p>
 <a class="boton" href="https://capiboro.github.io/tarrito/">Jugar Tarrito</a>
 </div>
 <img class="caja" src="img/caja.webp" alt="Caja y cartucho de Tarrito" loading="lazy">
 </div>
 <div class="capturas">
-<img src="img/j_dia.webp" alt="Nivel de día" loading="lazy"><img src="img/j_tarde.webp" alt="Nivel de tarde" loading="lazy"><img src="img/j_noche.webp" alt="Nivel de noche" loading="lazy"><img src="img/j_meta.webp" alt="Punto de reciclaje" loading="lazy">
+<img src="img/j7_dia.webp" alt="De día, Tarrito salta frente al camión de Don Ratón" loading="lazy"><img src="img/j7_tarde.webp" alt="De tarde, contra el Barón Moscardón" loading="lazy"><img src="img/j7_noche.webp" alt="De noche, contra Smog" loading="lazy"><img src="img/j7_meta.webp" alt="Tarrito celebra en el punto de reciclaje" loading="lazy">
+</div>
+</section>
+<section class="banda">
+<div><h2 style="margin-bottom:.2em">La Banda de la Mugre</h2>
+<p>No quieren que nadie recicle y le echan la culpa a un tarro. Así se presentan.</p></div>
+<video src="villanos.mp4" poster="img/villanos.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="Video de presentación de los cuatro villanos de Tarrito"></video>
+<div class="villanos">
+<div><img src="img/v_raton.webp" alt="Ratón con corona de tapas y abrigo roto" loading="lazy"><h3>Don Ratón</h3><p>El rey del basural.</p></div>
+<div><img src="img/v_mosca.webp" alt="Mosca de tres brazos con sombrero de copa, bastón y taza" loading="lazy"><h3>Barón Moscardón</h3><p>Nobleza podrida, con té de pañal.</p></div>
+<div><img src="img/v_bolsa.webp" alt="Bolsa de basura con sonrisa verde" loading="lazy"><h3>La Bolsa</h3><p>Nunca se degrada.</p></div>
+<div><img src="img/v_esmog.webp" alt="Nube morada con gorra, máscara y chaleco" loading="lazy"><h3>Smog</h3><p>El que tapa el sol.</p></div>
 </div>
 </section>
 <section>
